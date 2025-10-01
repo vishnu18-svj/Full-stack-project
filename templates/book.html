@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Book Tickets - Mini Event Booking{% endblock %}
+{% block content %}
+  <section class="mb-5 text-center">
+    <h1 class="mb-3 display-5">🎫 Book Your Tickets</h1>
+    <p class="text-muted">Fill the form below to secure your spot at an amazing event.</p>
+  </section>
+
+  {% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <section>
+    <div class="card shadow-sm mx-auto" style="max-width: 800px;">
+      <div class="card-body p-4">
+    <form id="bookingForm" method="POST" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name">
+          <div class="invalid-feedback" data-for="name"></div>
+        </div>
+        <div class="col-md-6">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com">
+          <div class="invalid-feedback" data-for="email"></div>
+        </div>
+        <div class="col-md-8">
+          <label for="event" class="form-label">Event</label>
+          <select class="form-select" id="event" name="event">
+            <option value="">-- Select an Event --</option>
+            {% for event in events %}
+            <option value="{{ event.title }}" {% if preselected_event == event.title %}selected{% endif %}>
+              {{ event.title }} - {{ event.venue }}
+            </option>
+            {% endfor %}
+          </select>
+          <div class="invalid-feedback" data-for="event"></div>
+        </div>
+        <div class="col-md-4">
+          <label for="tickets" class="form-label">Number of Tickets</label>
+          <input type="number" class="form-control" id="tickets" name="tickets" placeholder="1-10" min="1" max="10">
+          <div class="invalid-feedback" data-for="tickets"></div>
+        </div>
+        <div class="col-12 mt-3">
+          <button type="submit" class="btn btn-success btn-lg">✓ Submit Booking</button>
+          <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg ms-2">Cancel</a>
+        </div>
+      </div>
+    </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}
